@@ -19,7 +19,7 @@ const releaseGuide = read("docs/releasing.md");
 const securityPolicy = read("SECURITY.md");
 const containerWorkflow = read(".github/workflows/container.yml");
 
-const sourceVersion = "1.0.6";
+const sourceVersion = "1.0.7";
 const publishedVersion = "1.0.6";
 const publishedImage = `ghcr.io/miguelmedeiros/mempool-matrix:${publishedVersion}`;
 const publishedDigest = "sha256:5e7eeba4031830380dc3c459b95388138c1a1dff2f77a02d7b65192ccadd403d";
@@ -37,7 +37,7 @@ describe("public release metadata contract", () => {
   });
 
   it("records the current security patch and preserves the public baseline", () => {
-    expect(changelog).toContain(`## [${sourceVersion}] - 2026-11-25`);
+    expect(changelog).toContain(`## [${sourceVersion}] - 2026-12-02`);
     expect(changelog).toMatch(/next\.js/i);
     expect(changelog).toMatch(/zod/i);
     expect(changelog).toContain("## [1.0.3] - 2026-10-14");

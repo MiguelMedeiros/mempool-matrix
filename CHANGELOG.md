@@ -2,6 +2,27 @@
 
 All notable changes to Mempool Matrix will be documented in this file.
 
+## [1.0.7] - 2026-12-02
+
+### Security
+
+- Patched the pinned `node:22.23.1-alpine3.23` runtime image to remediate a
+  Trivy-flagged HIGH finding, CVE-2026-140044 (BusyBox information disclosure
+  via an unconfigured HTTP daemon document root), by extending the existing
+  targeted `apk upgrade` to cover `busybox`, `busybox-binsh`, and `ssl_client`
+  alongside `libcrypto3`/`libssl3`/`musl`/`musl-utils`/`zlib`.
+- Ran `npm audit fix` to clear a dev-only critical command-injection advisory
+  in `cross-spawn` (a transitive ESLint dependency, GHSA-ghv9-86vm-4v8m) and 7
+  related moderate `minimatch`/`@typescript-eslint` findings. Production
+  dependency audit remains unaffected (0 findings).
+- Added a Dependabot `version-updates` config (npm + GitHub Actions) so
+  routine minor/patch bumps arrive as grouped weekly pull requests.
+
+### Maintenance
+
+- Dependabot security alerts were already enabled; the new config only adds
+  scheduled version-update pull requests on top of them.
+
 ## [1.0.6] - 2026-11-25
 
 ### Security
