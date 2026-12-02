@@ -80,7 +80,7 @@ describe("standalone container contract", () => {
     expect(runner).toContain("/app/public ./public");
     expect(runner).not.toContain("/app/package-lock.json");
     expect(runner).toContain(
-      "apk upgrade --no-cache libcrypto3 libssl3 musl musl-utils zlib",
+      "apk upgrade --no-cache busybox busybox-binsh libcrypto3 libssl3 musl musl-utils ssl_client zlib",
     );
     expect(runner).toContain("/usr/local/lib/node_modules/npm");
     expect(runner).toContain("/opt/yarn");
