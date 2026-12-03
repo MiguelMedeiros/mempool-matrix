@@ -30,7 +30,7 @@
     "postcss": "8.5.23",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
     "@img/sharp-wasm32": "0.35.5",
