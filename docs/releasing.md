@@ -1,6 +1,6 @@
 # Releasing
 
-Current stable release: `v1.0.6`.
+Current stable release: `v1.0.7`.
 
 This checklist applies to every release after the public `1.0.0` baseline. The
 GitHub Releases page and the Container workflow are the current source of truth;
@@ -54,11 +54,11 @@ upgrade target.
 
 ## Current release evidence
 
-The `v1.0.6` release publishes
-`ghcr.io/miguelmedeiros/mempool-matrix:1.0.6` as a multi-architecture OCI index:
+The `v1.0.7` release publishes
+`ghcr.io/miguelmedeiros/mempool-matrix:1.0.7` as a multi-architecture OCI index:
 
 ```text
-sha256:5e7eeba4031830380dc3c459b95388138c1a1dff2f77a02d7b65192ccadd403d
+sha256:627e28bae1da6fcb343210b38fa35c0ddd1da0ab6eada7ff17d963deff06aa35
 ```
 
 Verify newer releases from their GitHub Release and exact tag workflow instead
