@@ -20,9 +20,9 @@ const securityPolicy = read("SECURITY.md");
 const containerWorkflow = read(".github/workflows/container.yml");
 
 const sourceVersion = "1.0.7";
-const publishedVersion = "1.0.6";
+const publishedVersion = "1.0.7";
 const publishedImage = `ghcr.io/miguelmedeiros/mempool-matrix:${publishedVersion}`;
-const publishedDigest = "sha256:5e7eeba4031830380dc3c459b95388138c1a1dff2f77a02d7b65192ccadd403d";
+const publishedDigest = "sha256:627e28bae1da6fcb343210b38fa35c0ddd1da0ab6eada7ff17d963deff06aa35";
 const supportedReleaseLine = "1.0.x";
 const nodeBaseline = ">=22.22.0";
 
