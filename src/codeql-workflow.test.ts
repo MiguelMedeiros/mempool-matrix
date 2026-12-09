@@ -13,7 +13,7 @@ const workflow = (() => {
 })();
 
 const checkoutSha = "3d3c42e5aac5ba805825da76410c181273ba90b1";
-const codeqlSha = "ff2f1c621b7f889edc0d3c761ac2e6a3f8cdb0dd";
+const codeqlSha = "915412ff23e8b7659517e607487dbeae018f2934";
 
 function topLevelBlock(source: string, heading: string) {
   const lines = source.split("\n");
