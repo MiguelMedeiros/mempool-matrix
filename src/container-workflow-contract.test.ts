@@ -19,7 +19,7 @@ const secretScanWorkflow = readFileSync(
 const checkoutNode24Pin =
   "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1";
 const setupNode24Pin =
-  "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020";
+  "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce";
 
 const job = (name: string, next?: string) => {
   const start = workflow.indexOf(`  ${name}:`);
@@ -59,11 +59,11 @@ describe("container workflow security contract", () => {
     const verifiedPins = new Set([
       checkoutNode24Pin,
       "aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25",
-      "docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a",
-      "docker/login-action@abd2ef45e78c5afb21d64d4ca52ee8550d9572c7",
+      "docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc",
+      "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550",
       "docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302",
-      "docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c",
-      "docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8",
+      "docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
+      "docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1",
     ]);
     expect(uses.length).toBeGreaterThan(0);
     for (const action of uses) {
