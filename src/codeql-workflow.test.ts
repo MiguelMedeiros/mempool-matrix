@@ -12,8 +12,12 @@ const workflow = (() => {
   }
 })();
 
-const checkoutSha = "3d3c42e5aac5ba805825da76410c181273ba90b1";
-const codeqlSha = "915412ff23e8b7659517e607487dbeae018f2934";
+const immutableShaPattern = "[0-9a-f]{40}";
+
+function pinnedSha(source: string, action: string) {
+  const match = source.match(new RegExp(`${action}@(${immutableShaPattern})(?:\\s+# v\\S+)?`));
+  return match?.[1] ?? null;
+}
 
 function topLevelBlock(source: string, heading: string) {
   const lines = source.split("\n");
@@ -42,9 +46,17 @@ describe("CodeQL workflow contract", () => {
     const permissions = topLevelBlock(workflow, "permissions");
     expect(permissions).toContain("contents: read");
     expect(permissions).toContain("security-events: write");
-    expect(workflow).toContain(`actions/checkout@${checkoutSha}`);
-    expect(workflow).toContain(`github/codeql-action/init@${codeqlSha}`);
-    expect(workflow).toContain(`github/codeql-action/analyze@${codeqlSha}`);
+
+    const checkoutSha = pinnedSha(workflow, "actions/checkout");
+    const initSha = pinnedSha(workflow, "github/codeql-action/init");
+    const analyzeSha = pinnedSha(workflow, "github/codeql-action/analyze");
+
+    // Dependabot bumps these commit pins over time; assert the immutable-pin
+    // shape and internal consistency instead of a specific frozen SHA so a
+    // routine version bump doesn't fail this contract.
+    expect(checkoutSha).toMatch(new RegExp(`^${immutableShaPattern}$`));
+    expect(initSha).toMatch(new RegExp(`^${immutableShaPattern}$`));
+    expect(analyzeSha).toBe(initSha);
     expect(workflow).not.toMatch(/uses:\s+[^\s]+@(?![0-9a-f]{40}(?:\s|$))/m);
   });
 
